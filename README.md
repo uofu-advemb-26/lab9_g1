@@ -1,6 +1,16 @@
 # Lab 9 Advanced Embedded Systems
 ## Analysis of example FSM
 If there are two trains present, then the arms will raise after the first train departs. This violates invariant 16, as the other train is present, but the arms are raised. This is a safety hazard.
+## Check Your Work
+### Andi's State Machine
+![Andi's Finite State Machine](AndiStateMachine.jpg "Andi's FSM")
+This state machine can be in an unsafe state if a train approaches from the other direction while waiting for the timer to elapse.
+
+### Derek's State Machine
+![Derek's Finite State Machine](DerekStateMachine.png "Derek's FSM")
+This state machine explicitly accepts two trains traveling in the same direction where the second train arrives before the other one departs, but doesn't handle that case safely when the trains leave. Thus, it can create an unsafe state.
+
+
 ## State Machine Table
 
 | number | arms_down | alarm_on | northbound_present | southbound_present | north_approach | south_approach | north_depart | south_depart | time elapsed | safety_hazard |
@@ -41,4 +51,3 @@ If there are two trains present, then the arms will raise after the first train 
 | 30 | The alarm is on before a train approaches |
 | 31 | The alarm is on before a train departs |
 | 32 | Timer is in a frozen state while a train is present and has not yet departed|
-
