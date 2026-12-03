@@ -8,7 +8,7 @@ This state machine can be in an unsafe state if a train approaches from the othe
 
 ### Derek's State Machine
 ![Derek's Finite State Machine](DerekStateMachine.png "Derek's FSM")
-This state machine explicitly accepts two trains traveling in the same direction where the second train arrives before the other one departs, but doesn't handle that case safely when the trains leave. Thus, it can create an unsafe state.
+Similar to Andi's machine, if a train approaches on the other track between an arrive signal and the barriers lowering after the timer event, the system will be in an unsafe state.
 
 
 ## State Machine Table
@@ -51,3 +51,6 @@ This state machine explicitly accepts two trains traveling in the same direction
 | 30 | The alarm is on before a train approaches |
 | 31 | The alarm is on before a train departs |
 | 32 | Timer is in a frozen state while a train is present and has not yet departed|
+
+![FSM from table](TableStateMachine.jpg "Table Finite State Machine")
+This is our derived state machine diagram. Although similar to Andi's state machine, this adds an additional state for the case that a train on the other track arrives between an arrive signal and the barriers lowering, thus fixing the possible unsafe state from her machine.
